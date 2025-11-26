@@ -11,7 +11,7 @@ load_dotenv()
 def get_engine():
     username = os.getenv("POSTGRES_USER")
     password = os.getenv("POSTGRES_PASSWORD")
-    host = os.getenv("POSTGRES_HOST")
+    host = 'localhost' #os.getenv("POSTGRES_HOST")
     port = os.getenv("POSTGRES_PORT")
     database = os.getenv("POSTGRES_DB")
 
@@ -31,6 +31,25 @@ def load_dataframe_to_postgres(df: pd.DataFrame, table_name: str):
 
     print(f"DataFrame successfully loaded into table '{table_name}'.")
 
-data = process_date()
-print(data.info())
-load_dataframe_to_postgres(data, "adidas_sales")
+def extract_from_postgres(table_name: str, output_file: str = None):
+    """Extract data from PostgreSQL table to a DataFrame or CSV file."""
+    engine = get_engine()
+    
+    query = f"SELECT * FROM {table_name}"
+    df = pd.read_sql(query, engine)
+    
+    if output_file:
+        df.to_csv(output_file, index=False)
+        print(f"Data exported to '{output_file}'")
+    
+    return df
+
+# Example usage:
+# Load data to Postgres
+# data = process_date()
+# print(data.info())
+# load_dataframe_to_postgres(data, "adidas_sales")
+
+# Extract data from Postgres
+extracted_df = extract_from_postgres("adidas_sales", "data/extracted_adidas_sales.csv")
+print(extracted_df.head())

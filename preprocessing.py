@@ -32,8 +32,7 @@ def process_date():
     df['Invoice Date Day'] = df['Invoice Date'].dt.day
     df['Invoice Date Month'] = df['Invoice Date Month'].astype('category')
 
-    print(df.info())
-
+    print(df.columns)
     return df
 
 process_date()
